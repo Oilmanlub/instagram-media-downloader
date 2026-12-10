@@ -1,0 +1,58 @@
+{
+   "action": {
+      "default_popup": "popup.html",
+      "default_title": "Extension Popup"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [
+      {
+         "css": [
+            "content-scripts/dom.css"
+         ],
+         "js": [
+            "content-scripts/dom.js"
+         ],
+         "matches": [
+            "*://*.instagram.com/*"
+         ]
+      },
+      {
+         "js": [
+            "content-scripts/parse.js"
+         ],
+         "matches": [
+            "*://*.instagram.com/*"
+         ],
+         "run_at": "document_start",
+         "world": "MAIN"
+      }
+   ],
+   "default_locale": "en",
+   "description": "__MSG_extDescription__",
+   "host_permissions": [
+      "*://*.instagram.com/*",
+      "*://*.cdninstagram.com/*",
+      "*://*.fbcdn.net/*",
+      "file:///*"
+   ],
+   "icons": {
+      "128": "icon/128.png",
+      "16": "icon/16.png",
+      "32": "icon/32.png",
+      "48": "icon/48.png",
+      "96": "icon/96.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAup2SnyjNLeLJEczzBMlX53UU0vQ4WcBZIvOrw1SLR86PQvirq7qb74hRdEx9m//nuyLykLoxCe3WvfrKWA+6NPkz6l32O8NxhD+u1sMcbgsXFfgOCXk5vSt2h/ljGi/IhxXnwTlVNeQU5POi4RpW42RVUqOngj2qb9dGWVPsiWi24Rzxdou9RaGnGot/E4P5ZkFeVl0cMmfd66NuHY38II6nK+gC/0EoNgcj+f1veO0GWS2nhYHkXPtYaC+B3ZAVo3z2rVKppv5NC7FZCr2ZICCZq7+S3K3kunPhxmh2yZ/Eoj8hl3fH4Pry1vBWsVRS7CI6bPo6YsclzlAR6Ru0RQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "permissions": [
+      "activeTab",
+      "storage",
+      "downloads",
+      "tabs",
+      "offscreen"
+   ],
+   "version": "1.2.0"
+}
