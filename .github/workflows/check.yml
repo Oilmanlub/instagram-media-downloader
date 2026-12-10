@@ -1,0 +1,21 @@
+name: Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          for f in background.js offscreen.js content-scripts/dom.js content-scripts/parse.js chunks/popup-lcpojFKI.js; do
+            node --check "$f"
+          done

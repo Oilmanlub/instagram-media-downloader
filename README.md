@@ -1,6 +1,26 @@
-# Instagram Media Downloader (Manifest V3)
+<div align="center">
 
-A self-contained, offline-ready Manifest V3 Chrome extension for downloading full-resolution Instagram photos, reels, carousels, stories, and full user profiles — with customizable folder/filename templates, optional single-file ZIP bundling, media-type filtering, and disk-verified duplicate skipping.
+<img src="icon/128.png" alt="Instagram Media Downloader" width="96" height="96" />
+
+<h1>Instagram Media Downloader</h1>
+
+<p>
+  <a href="#installation-unpacked"><img src="https://img.shields.io/badge/Chrome-Manifest%20V3-111111?style=flat&logo=googlechrome&logoColor=white" alt="Manifest V3" /></a>
+  <a href="https://github.com/Oilmanlub/instagram-media-downloader/releases/latest"><img src="https://img.shields.io/github/v/release/Oilmanlub/instagram-media-downloader?label=release&color=1f6feb&style=flat" alt="Latest Release" /></a>
+  <a href="https://github.com/Oilmanlub/instagram-media-downloader/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/Oilmanlub/instagram-media-downloader/check.yml?branch=main&logo=github&label=CI&style=flat" alt="CI Status" /></a>
+  <a href="https://github.com/Oilmanlub/instagram-media-downloader/releases"><img src="https://img.shields.io/github/downloads/Oilmanlub/instagram-media-downloader/total?label=downloads&color=2ea44f&style=flat" alt="Downloads" /></a>
+  <a href="https://github.com/Oilmanlub/instagram-media-downloader"><img src="https://img.shields.io/github/repo-size/Oilmanlub/instagram-media-downloader?label=size&color=444d56&style=flat" alt="Repo Size" /></a>
+  <a href="#architecture"><img src="https://img.shields.io/badge/documentation-architecture-111111?style=flat" alt="Architecture Docs" /></a>
+  <a href="#configuration--template-tags"><img src="https://img.shields.io/badge/documentation-tags-111111?style=flat" alt="Template Tags Docs" /></a>
+  <a href="#installation-unpacked"><img src="https://img.shields.io/badge/documentation-install-111111?style=flat" alt="Install Docs" /></a>
+  <a href="#credits"><img src="https://img.shields.io/badge/credits-napx-0b0e14?style=flat" alt="Credits to napx" /></a>
+</p>
+
+<p>
+  A self-contained, offline-ready Manifest V3 Chrome extension for downloading full-resolution Instagram photos, reels, carousels, stories, and full user profiles — with customizable folder/filename templates, optional single-file ZIP bundling, media-type filtering, and disk-verified duplicate skipping.
+</p>
+
+</div>
 
 > Zero remote telemetry, zero external promo dependencies, and full compatibility when logged in or browsing public profiles.
 
@@ -131,10 +151,10 @@ flowchart TB
 
 ## Installation (Unpacked)
 
-1. Clone or download this repository.
+1. Download **`instagram-media-downloader-v1.2.0.zip`** from the [Latest Release](https://github.com/Oilmanlub/instagram-media-downloader/releases/latest) and extract it (or clone this repository).
 2. Open Chrome and navigate to `chrome://extensions`.
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the repository root folder (containing `manifest.json`).
+4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
 5. **Recommended Chrome setting** for silent automatic subfolders:
    - Open `chrome://settings/downloads` and turn **OFF** *"Ask where to save each file before downloading"*.
    - *(Optional, for strict disk-existence checks against deleted files)*: Open extension **Details** in `chrome://extensions` and enable **"Allow access to file URLs"**.
