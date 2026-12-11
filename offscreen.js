@@ -96,14 +96,17 @@ function uniqueName(used, raw) {
   }
 }
 
+const MAX_ZIP_BYTES = 200 * 1024 * 1024;
+const MAX_ZIP_ITEMS = 100;
 const activeJobs = new Map();
 
-async function runZipJob(jobId, items, port) {
+async function runZipJob(jobId, items, port, opts = {}) {
   const ac = new AbortController();
   activeJobs.set(jobId, ac);
+  const maxBytes = opts.maxBytes > 0 ? opts.maxBytes : MAX_ZIP_BYTES;
+  const maxItems = opts.maxItems > 0 ? opts.maxItems : MAX_ZIP_ITEMS;
   const entries = new Array(items.length);
-  const okIds = [];
-  const used = new Set();
+  const okIds = new Array(items.length);
   let next = 0, firstErr = null;
 
   async function worker() {
@@ -115,7 +118,7 @@ async function runZipJob(jobId, items, port) {
         const asJpg = /\.jpe?g$/i.test(it.filename || "");
         const data = await fetchMediaBytes(it.url, asJpg, ac.signal);
         entries[idx] = { name: it.filename, data };
-        if (it.id) okIds.push(String(it.id));
+        if (it.id) okIds[idx] = String(it.id);
       } catch (e) {
         if (!firstErr) firstErr = e;
       }
@@ -129,13 +132,48 @@ async function runZipJob(jobId, items, port) {
       port.postMessage({ type: "cancelled", jobId });
       return;
     }
-    const finalEntries = [];
-    for (const ent of entries) {
-      if (ent) finalEntries.push({ name: uniqueName(used, ent.name), data: ent.data });
+
+    // Partition fetched entries into memory-safe chunks (single part when small)
+    const chunks = [];
+    let curEntries = [], curIds = [], curBytes = 0, used = new Set();
+    for (let i = 0; i < entries.length; i++) {
+      const ent = entries[i];
+      entries[i] = null; // release reference early
+      if (!ent) continue;
+      if (curEntries.length > 0 && (curEntries.length >= maxItems || curBytes + ent.data.length > maxBytes)) {
+        chunks.push({ entries: curEntries, okIds: curIds });
+        curEntries = [];
+        curIds = [];
+        curBytes = 0;
+        used = new Set();
+      }
+      curEntries.push({ name: uniqueName(used, ent.name), data: ent.data });
+      if (okIds[i]) curIds.push(okIds[i]);
+      curBytes += ent.data.length;
     }
-    if (!finalEntries.length) throw firstErr || new Error("No files could be downloaded");
-    const blobUrl = URL.createObjectURL(buildZip(finalEntries));
-    port.postMessage({ type: "done", jobId, blobUrl, count: finalEntries.length, okIds });
+    if (curEntries.length > 0) chunks.push({ entries: curEntries, okIds: curIds });
+    if (!chunks.length) throw firstErr || new Error("No files could be downloaded");
+
+    const totalParts = chunks.length;
+    for (let p = 0; p < totalParts; p++) {
+      if (ac.signal.aborted) {
+        port.postMessage({ type: "cancelled", jobId });
+        return;
+      }
+      const chunk = chunks[p];
+      const blobUrl = URL.createObjectURL(buildZip(chunk.entries));
+      chunk.entries.length = 0;
+      const isLast = p === totalParts - 1;
+      port.postMessage({
+        type: isLast ? "done" : "part",
+        jobId,
+        partIndex: p + 1,
+        totalParts,
+        blobUrl,
+        count: chunk.okIds.length || chunk.entries.length,
+        okIds: chunk.okIds
+      });
+    }
   } catch (e) {
     port.postMessage({ type: "error", jobId, error: e?.message || String(e) });
   } finally {
@@ -146,7 +184,7 @@ async function runZipJob(jobId, items, port) {
 chrome.runtime.onConnect.addListener(port => {
   if (port.name !== "igdl-offscreen-zip") return;
   port.onMessage.addListener(msg => {
-    if (msg?.type === "start") runZipJob(msg.jobId, msg.items || [], port);
+    if (msg?.type === "start") runZipJob(msg.jobId, msg.items || [], port, { maxBytes: msg.maxBytes, maxItems: msg.maxItems });
     else if (msg?.type === "cancel") activeJobs.get(msg.jobId)?.abort();
     else if (msg?.type === "revoke" && msg.blobUrl) {
       try { URL.revokeObjectURL(msg.blobUrl); } catch {}

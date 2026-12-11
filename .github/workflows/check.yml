@@ -16,6 +16,8 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: |
-          for f in background.js offscreen.js content-scripts/dom.js content-scripts/parse.js chunks/popup-lcpojFKI.js; do
+          for f in background.js offscreen.js content-scripts/dom.js content-scripts/parse.js chunks/popup-lcpojFKI.js tests/run-all.test.mjs; do
             node --check "$f"
           done
+      - name: Run automated tests
+        run: node --test tests/run-all.test.mjs
