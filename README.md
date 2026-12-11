@@ -156,7 +156,7 @@ flowchart TB
 
 ## Installation (Unpacked)
 
-1. Download **`instagram-media-downloader-v1.2.0.zip`** from the [Latest Release](https://github.com/Oilmanlub/instagram-media-downloader/releases/latest) and extract it (or clone this repository).
+1. Download **`instagram-media-downloader-v1.3.0.zip`** from the [Latest Release](https://github.com/Oilmanlub/instagram-media-downloader/releases/latest) and extract it (or clone this repository).
 2. Open Chrome and navigate to `chrome://extensions`.
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
