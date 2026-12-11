@@ -14,6 +14,7 @@
   <a href="#configuration--template-tags"><img src="https://img.shields.io/badge/documentation-tags-111111?style=flat" alt="Template Tags Docs" /></a>
   <a href="#installation-unpacked"><img src="https://img.shields.io/badge/documentation-install-111111?style=flat" alt="Install Docs" /></a>
   <a href="#credits"><img src="https://img.shields.io/badge/credits-napx-0b0e14?style=flat" alt="Credits to napx" /></a>
+  <a href="#disclaimer"><img src="https://img.shields.io/badge/purpose-educational%20only-d97706?style=flat" alt="Educational Purpose Only" /></a>
 </p>
 
 <p>
@@ -23,6 +24,9 @@
 </div>
 
 > Zero remote telemetry, zero external promo dependencies, and full compatibility when logged in or browsing public profiles.
+
+> [!IMPORTANT]
+> **Educational Purpose Only:** This repository is published strictly for educational and research purposes (demonstrating Chrome Manifest V3 architecture, DOM/network inspection, `OffscreenCanvas` transcoding, and client-side ZIP packaging). Please respect Instagram's Terms of Service, creator copyrights, and applicable laws. See the [Disclaimer](#disclaimer) below.
 
 ---
 
@@ -183,3 +187,12 @@ foreach ($f in @("background.js","offscreen.js","content-scripts/dom.js","conten
   if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 ```
+
+---
+
+## Disclaimer
+
+- This project is intended **strictly for educational, learning, and personal research purposes** (such as studying Chrome Manifest V3 extension architecture, content script isolation, `OffscreenCanvas` image processing, and client-side ZIP creation).
+- It is **not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc.** in any way.
+- Using automated or bulk-downloading tools on Instagram may conflict with Instagram's Terms of Service and can trigger rate limits (`HTTP 429`) or account restrictions if misused.
+- You are solely responsible for how you use this code and for respecting content creators' intellectual property, privacy, and copyright laws. Do not redistribute or use downloaded media without the owner's permission.
