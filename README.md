@@ -35,7 +35,7 @@
 - **Highest-Resolution Media Resolution**: Ranks candidates across declared pixel dimensions, video bitrate/bandwidth, and Instagram CDN `stp=` size-cap parameters (`No stp` → uncapped original).
 - **One-Click Profile `Download All`**:
   - Supports authenticated pagination with randomized jittered delays and automatic `HTTP 429` exponential backoff, with automatic fallback to virtualized profile-grid scrolling + network capture when unauthenticated or rate-limited.
-  - Configurable **Max Posts (Download All)** cap (`Unlimited`, `25`, `50`, `100`, `250`) in the popup to keep bulk downloads bounded.
+  - Configurable **Max Posts (Download All)** cap (`Unlimited`, `25`, `50`, `100`, `250`) and **Rate Limit / Speed** selector (`Fast`, `Balanced`, `Safe / Slow`) in the popup to keep bulk downloads bounded and reduce rate-limit risk.
   - Live progress counter with one-click cancellation and multi-item bottom-right progress bar.
   - Preserves profile folder ownership on collaborative posts (`folderUser`) so all items from a profile stay grouped under that profile's directory.
 - **Customizable Download Folder & Filename Templates**:

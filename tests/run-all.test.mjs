@@ -580,7 +580,7 @@ function loadDomSandbox({
   vm.createContext(sandbox);
   const patchedSrc = readRepoFile("content-scripts/dom.js").replace(
     /return Rd\}\)\(\);/,
-    "globalThis.__igdlExports={je,de,Md,Cl,Be,igdlFetchWithBackoff,igdlJitter};return Rd})();"
+    "globalThis.__igdlExports={je,de,Md,Cl,Be,igdlFetchWithBackoff,igdlJitter,igdlRateProfile};return Rd})();"
   );
   vm.runInContext(patchedSrc, sandbox);
   return { sandbox, exp: sandbox.__igdlExports, downloadsSent, sentMessages };
@@ -713,10 +713,25 @@ test("dom.js Md.handleDownloadAll enforces maxBatchItems cap and mediaFilter", a
 // ---------------------------------------------------------------------------
 // 6. chunks/popup-lcpojFKI.js — maxBatchItems default & UI option present
 // ---------------------------------------------------------------------------
-test("popup-lcpojFKI.js includes maxBatchItems default and Max Posts UI selector", () => {
+test("popup-lcpojFKI.js includes maxBatchItems, rateLimitMode defaults and UI selectors", () => {
   const popup = readRepoFile("chunks/popup-lcpojFKI.js");
   assert.ok(popup.includes("maxBatchItems:0"), "popup defaults should include maxBatchItems:0");
   assert.ok(popup.includes("Max Posts (Download All)"), "popup UI should include Max Posts (Download All) selector");
+  assert.ok(popup.includes('rateLimitMode:"balanced"'), "popup defaults should include rateLimitMode:\"balanced\"");
+  assert.ok(popup.includes("Rate Limit / Speed"), "popup UI should include Rate Limit / Speed selector");
+});
+
+test("dom.js igdlRateProfile returns distinct fast, balanced, and safe pacing profiles", () => {
+  const { exp } = loadDomSandbox();
+  const fast = exp.igdlRateProfile("fast");
+  const balanced = exp.igdlRateProfile("balanced");
+  const safe = exp.igdlRateProfile("safe");
+  const fallback = exp.igdlRateProfile("unknown");
+
+  assert.ok(fast.pageMin < balanced.pageMin && balanced.pageMin < safe.pageMin);
+  assert.ok(fast.itemImg < balanced.itemImg && balanced.itemImg < safe.itemImg);
+  assert.ok(fast.backoffBase < balanced.backoffBase && balanced.backoffBase < safe.backoffBase);
+  assert.deepEqual({ ...fallback }, { ...balanced });
 });
 
 // ---------------------------------------------------------------------------
